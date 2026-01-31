@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GerberMac</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+    font-family:'Orbitron',sans-serif;
+    color:white;
+    overflow-x:hidden;
+    background:linear-gradient(135deg,#0d0d0d,#1a1a1a,#111);
+    transition: background 3s, color 1s;
+}
+body{animation: bgDark 30s infinite alternate;}
+@keyframes bgDark{
+    0%{background:linear-gradient(135deg,#0d0d0d,#1a1a1a,#111);}
+    50%{background:linear-gradient(135deg,#111,#1c1c1c,#121212);}
+    100%{background:linear-gradient(135deg,#0d0d0d,#1a1a1a,#111);}
+}
+
+.shimmer {
+    background: linear-gradient(90deg, rgba(255,255,255,0.15) 0%, rgba(255,255,255,0.7) 50%, rgba(255,255,255,0.15) 100%);
+    background-size: 300% 100%;
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    animation: shimmer 5s linear infinite;
+}
+@keyframes shimmer{
+    0%{background-position: -300% 0;}
+    100%{background-position: 300% 0;}
+}
+
+.header{
+    width:100%;
+    padding:60px 20px;
+    text-align:center;
+    font-size:48px;
+    font-weight:700;
+    letter-spacing:3px;
+    background:linear-gradient(145deg,#2b2b2b,#111);
+    clip-path:polygon(0 0,100% 0,100% 75%,50% 100%,0 75%);
+    box-shadow:0 10px 30px rgba(0,0,0,0.7);
+}
+
+.sidebar{
+    position:fixed;
+    left:-220px;
+    top:0;
+    width:220px;
+    height:100%;
+    background:linear-gradient(180deg,#1f1f1f,#0d0d0d);
+    padding:30px 15px;
+    transition:0.4s;
+    clip-path:polygon(0 0,100% 0,85% 100%,0 100%);
+    z-index:1000;
+}
+.sidebar a{
+    display:block;
+    margin:20px 0;
+    text-decoration:none;
+    font-size:16px;
+    transition:0.3s;
+    color:white;
+    cursor:pointer;
+}
+.sidebar a:hover{transform:translateX(8px);}
+
+.notch{
+    position:fixed;
+    top:120px;
+    left:0;
+    width:22px;
+    height:70px;
+    background:#1f1f1f;
+    border-radius:0 8px 8px 0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+    box-shadow:0 0 10px rgba(0,0,0,0.6);
+    transition:0.4s;
+    z-index:1001;
+}
+.notch span{
+    border:solid white;
+    border-width:0 3px 3px 0;
+    padding:6px;
+    transform:rotate(135deg);
+}
+.sidebar.show{left:0;}
+.notch.hide{left:-22px;}
+
+#content{
+    padding:60px 20px;
+    text-align:center;
+    transition:opacity .4s ease;
+}
+.fade{opacity:0;}
+
+.download-btn, .small-btn, .copy-btn{
+    position: relative;
+    overflow: hidden;
+    margin:20px auto;
+    padding:25px 60px;
+    font-size:22px;
+    border-radius:50px;
+    border:1px solid rgba(255,255,255,0.2);
+    background:rgba(255,255,255,0.05);
+    backdrop-filter:blur(10px);
+    cursor:pointer;
+    transition:.4s;
+    animation:breathe 2.2s infinite ease-in-out;
+    color: white;
+}
+.download-btn.small-btn{padding:15px 40px;font-size:16px;}
+.copy-btn{padding:10px 20px;font-size:16px;border-radius:8px;background:#0ff;color:#000;font-weight:bold;border:none;}
+.download-btn:hover, .small-btn:hover, .copy-btn:hover{transform:scale(1.1);box-shadow:0 0 30px rgba(255,255,255,0.2);}
+.download-btn::before, .small-btn::before, .copy-btn::before{
+    content:'';
+    position:absolute;top:0;left:-100%;width:200%;height:100%;
+    background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.5) 50%, rgba(255,255,255,0) 100%);
+    transform: skewX(-20deg);
+    pointer-events: none;
+    animation: shimmer-btn 5s linear infinite;
+}
+@keyframes shimmer-btn{0%{transform:translateX(-100%) skewX(-20deg);opacity:0;}10%{opacity:0.8;}50%{transform:translateX(50%) skewX(-20deg);opacity:0.9;}90%{opacity:0.8;}100%{transform:translateX(200%) skewX(-20deg);opacity:0;}}
+@keyframes breathe{0%{transform:scale(1);}50%{transform:scale(1.08);}100%{transform:scale(1);}}
+
+.card{background:#1b1b1b;margin:20px auto;padding:20px;max-width:400px;border-radius:12px;box-shadow:0 0 15px rgba(0,0,0,0.6);}
+.down-text{font-size:14px;color:#ff3333;text-shadow:0 0 10px #ff0000;margin-top:10px;animation:glow 2s infinite ease-in-out, shimmer 5s linear infinite;}
+@keyframes glow{0%,100%{text-shadow:0 0 5px #ff0000,0 0 10px #ff3333;}50%{text-shadow:0 0 20px #ff0000,0 0 35px #ff6666;}}
+</style>
+</head>
+<body>
+
+<div class="header shimmer">GerberMac</div>
+
+<div class="sidebar">
+    <a class="shimmer" data-page="home">Home</a>
+    <a class="shimmer" data-page="about">About</a>
+    <a class="shimmer" data-page="info">Info</a>
+    <a class="shimmer" data-page="downloads">Downloads</a>
+    <a class="shimmer" data-page="instructions">Instructions</a>
+</div>
+
+<div class="notch" id="notch"><span></span></div>
+
+<div id="content" class="shimmer">
+    <h2 class="shimmer">Welcome to GerberMac</h2>
+    <p class="shimmer">Your source for mods across multiple games.</p>
+    <button class="download-btn" data-page="downloads">DOWNLOADS</button>
+    <br><br>
+    <button class="download-btn small-btn" data-page="about">Click Me!</button>
+    <br><br>
+    <button class="download-btn small-btn" data-page="instructions">Must Read</button>
+</div>
+
+<script>
+const sidebar=document.querySelector('.sidebar');
+const notch=document.getElementById('notch');
+const content=document.getElementById('content');
+
+// Sidebar hover
+notch.addEventListener('mouseenter',()=>{sidebar.classList.add('show'); notch.classList.add('hide');});
+sidebar.addEventListener('mouseleave',()=>{sidebar.classList.remove('show'); notch.classList.remove('hide');});
+notch.addEventListener('click',()=>{sidebar.classList.toggle('show'); notch.classList.toggle('hide');});
+
+// Pages
+const pages={
+home:`<h2 class="shimmer">Welcome to GerberMac</h2>
+<p class="shimmer">Your source for mods across multiple games.</p>
+<button class="download-btn" data-page="downloads">DOWNLOADS</button>
+<br><br>
+<button class="download-btn small-btn" data-page="about">Click Me!</button>
+<br><br>
+<button class="download-btn small-btn" data-page="instructions">Must Read</button>`,
+
+about:`<h2 class="shimmer">About GerberMac</h2>
+<p class="shimmer">This is a website made by me. I'm only 13 and I'm just getting into coding and I basically know nothing. But this website is for finding safe and official addons and mods for games on Mac.</p>
+<p class="shimmer">Please don't be annoyed if a game you are looking for is not here. I will be putting up a Discord soon which will have game requests.</p>
+<p class="shimmer">Join Discord when ready: <a href="https://discord.gg/YOURCODE" target="_blank" style="color:#7289da; font-weight:bold; text-decoration:none;">Click to Join</a></p>
+<p class="shimmer">Thank you.</p>`,
+
+info:`<h2 class="shimmer">Information</h2>
+<p class="shimmer">All mods and addons are tested. Always follow installation instructions and back up your game files.</p>`,
+
+downloads:`<h2 class="shimmer">Downloads</h2>
+<div class="card">
+<button class="download-btn small-btn" id="geometryBtn">Geometry Dash</button>
+<div class="down-text">Currently Down!</div>
+</div>
+<br>
+<button class="download-btn small-btn" data-page="home">Back Home</button>`,
+
+geometryDash:`<h2 class="shimmer">Copy And Paste Into Web Browser</h2>
+<p class="shimmer" style="font-size:22px;margin-top:20px;" id="modLink">https://geode-sdk.org</p>
+<button class="copy-btn" data-link="https://geode-sdk.org">Copy Link</button>
+<div class="instructions">
+<h3>Installation Instructions:</h3>
+<h4>Windows:</h4>
+<ol>
+<li>Download Geode from official site.</li>
+<li>Locate Geometry Dash folder.</li>
+<li>Run Geode installer.</li>
+<li>Launch Geometry Dash, click Geode → Mods → Download.</li>
+<li>Restart game.</li>
+</ol>
+<h4>MacOS:</h4>
+<ol>
+<li>Download Geode DMG.</li>
+<li>Locate Geometry Dash in Applications.</li>
+<li>Run installer.</li>
+<li>Launch game, click Geode → Mods → Download.</li>
+<li>Restart game.</li>
+</ol>
+<h4>iOS:</h4>
+<ol>
+<li>Download Geode Launcher IPA.</li>
+<li>Install TrollStore.</li>
+<li>Sideload IPA.</li>
+<li>Open Geometry Dash via Launcher → Geode → Mods → Download.</li>
+</ol>
+</div>
+<br>
+<button class="download-btn small-btn" data-page="downloads">Back to Downloads</button>`,
+
+instructions:`<h2 class="shimmer">Instructions</h2>
+<p>To download the mods for your game, head to the downloads section and copy the link and then follow instructions on how to directly install from the website.</p>
+<br>
+<button class="download-btn small-btn" data-page="home">Back Home</button>`
+};
+
+function loadPage(page){
+    content.classList.add('fade');
+    setTimeout(()=>{
+        content.innerHTML=pages[page];
+        content.classList.remove('fade');
+        attachButtons();
+        attachCopyButtons();
+    },300);
+}
+
+function attachButtons(){
+    document.querySelectorAll('.download-btn').forEach(btn=>{
+        btn.onclick=()=>{ const page=btn.dataset.page;if(page) loadPage(page);}
+    });
+    const geoBtn=document.getElementById('geometryBtn');
+    if(geoBtn) geoBtn.onclick=()=>{ loadPage('geometryDash');};
+}
+
+function attachCopyButtons(){
+    document.querySelectorAll('.copy-btn').forEach(btn=>{
+        btn.onclick=()=>{
+            const link=btn.dataset.link;
+            navigator.clipboard.writeText(link).then(()=>{
+                btn.textContent='Copied!';
+                setTimeout(()=>{btn.textContent='Copy Link';},1500);
+            });
+        }
+    });
+}
+
+document.querySelectorAll('.sidebar a').forEach(link=>{
+    link.onclick=()=>{ loadPage(link.dataset.page);}
+});
+
+attachButtons();
+attachCopyButtons();
+</script>
+</body>
+</html>
